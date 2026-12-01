@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   schedule:
     # Daily rebuild for Teamup calendar freshness
-    # Runs ~7:15 AM Eastern (Detroit)
+    # Runs at 6:15 AM EST / 7:15 AM EDT
     - cron: "15 11 * * *"
 
 permissions:
@@ -23,12 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install deps
@@ -41,7 +41,7 @@ jobs:
         run: npm run build
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
